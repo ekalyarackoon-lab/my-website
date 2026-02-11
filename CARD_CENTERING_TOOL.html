@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Card Centering Calculator – PSA / BGS / TAG</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ---------- GLOBAL ---------- */
+body{
+  margin:0;
+  font-family:'Inter', sans-serif;
+  background:linear-gradient(135deg,#0f172a,#1e293b,#334155);
+  color:#0f172a;
+  display:flex;
+  justify-content:center;
+  padding:40px 15px;
+}
+
+.app{
+  width:100%;
+  max-width:820px;
+}
+
+.card{
+  background:#ffffff;
+  border-radius:16px;
+  padding:24px 28px;
+  margin-bottom:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.18);
+}
+
+h1{
+  margin-top:0;
+  font-weight:700;
+  text-align:center;
+}
+
+h2{
+  margin-top:0;
+  font-weight:600;
+  font-size:20px;
+}
+
+h3{
+  margin-top:0;
+}
+
+.subtitle{
+  text-align:center;
+  color:#64748b;
+  margin-bottom:20px;
+}
+
+/* ---------- INPUT GRID ---------- */
+.section-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+.measure-group{
+  background:#f8fafc;
+  border-radius:12px;
+  padding:16px;
+}
+
+label{
+  font-size:13px;
+  font-weight:600;
+  color:#475569;
+  display:block;
+  margin-top:8px;
+}
+
+input,select{
+  width:100%;
+  padding:10px;
+  margin-top:4px;
+  border-radius:8px;
+  border:1px solid #cbd5f5;
+  font-size:14px;
+}
+
+input:focus,select:focus{
+  outline:none;
+  border-color:#6366f1;
+  box-shadow:0 0 0 2px rgba(99,102,241,0.2);
+}
+
+/* ---------- BUTTON ---------- */
+button{
+  width:100%;
+  margin-top:20px;
+  padding:14px;
+  border-radius:12px;
+  border:none;
+  font-size:16px;
+  font-weight:600;
+  background:linear-gradient(90deg,#6366f1,#8b5cf6);
+  color:white;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 18px rgba(99,102,241,0.35);
+}
+
+/* ---------- RESULTS ---------- */
+.results{
+  background:#f8fafc;
+  border-radius:12px;
+  padding:18px;
+  margin-top:20px;
+  line-height:1.7;
+}
+
+.result-section{
+  margin-bottom:14px;
+}
+
+.worst{
+  font-weight:700;
+  color:#b91c1c;
+}
+
+.badge{
+  display:inline-block;
+  padding:6px 12px;
+  border-radius:999px;
+  font-weight:600;
+  font-size:13px;
+  margin-top:4px;
+}
+
+.pass{ background:#dcfce7; color:#166534; }
+.fail{ background:#fee2e2; color:#991b1b; }
+
+/* ---------- STANDARDS ---------- */
+.standards{
+  background:#ffffff;
+  border-radius:16px;
+  padding:24px 28px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.18);
+  font-size:14px;
+  line-height:1.6;
+}
+
+/* ---------- MOBILE ---------- */
+@media(max-width:700px){
+  .section-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="card">
+
+<h1>Card Centering Calculator</h1>
+<div class="subtitle">PSA • BGS • TAG grading estimator</div>
+
+<label><b>TAG Card Type</b></label>
+<select id="tagType">
+  <option value="tcg">TCG</option>
+  <option value="sports">Sports</option>
+</select>
+
+<div class="section-grid">
+
+<div class="measure-group">
+<h2>Front</h2>
+<label>Left</label><input id="fL" type="number" step="any">
+<label>Right</label><input id="fR" type="number" step="any">
+<label>Top</label><input id="fT" type="number" step="any">
+<label>Bottom</label><input id="fB" type="number" step="any">
+</div>
+
+<div class="measure-group">
+<h2>Back</h2>
+<label>Left</label><input id="bL" type="number" step="any">
+<label>Right</label><input id="bR" type="number" step="any">
+<label>Top</label><input id="bT" type="number" step="any">
+<label>Bottom</label><input id="bB" type="number" step="any">
+</div>
+
+</div>
+
+<button onclick="calculate()">Calculate Centering</button>
+
+<div class="results" id="out"></div>
+
+</div>
+
+
+<div class="standards">
+<h3>Grading Standards</h3>
+
+<strong>BGS</strong><br>
+• Pristine 10 → Front 50/50 all around • Back 60/40 or better<br>
+• Gem Mint 9.5 → Front 50/50 one way, 55/45 other • Back 60/40 or better<br><br>
+
+<strong>PSA</strong><br>
+• Gem Mint 10 → Front ≤55/45 • Back ≤75/25<br>
+• PSA 9 → Front ≤60/40 • Back ≤90/10<br><br>
+
+<strong>TAG (TCG)</strong><br>
+• Pristine 10 → Front ~51/49 • Back ~52/48<br>
+• Gem Mint 10 → Front ~55/45 • Back ~65/35<br>
+• Mint 9 → Front ~60/40 • Back ~75/25<br><br>
+
+<strong>TAG (Sports)</strong><br>
+• Pristine 10 → Front ~51/49 • Back ~54.5/45.5<br>
+• Gem Mint 10 → Front ~55/45 • Back ~70/30<br>
+• Mint 9 → Front ~60/40 • Back ~90/10
+
+</div>
+
+</div>
+
+
+<script>
+function smaller(a,b){ return Math.min(a,b)/(a+b)*100; }
+function percent(a,b){ return (a/(a+b))*100; }
+
+function psaGrade(fL,fR,fT,fB,bL,bR,bT,bB){
+  let fH=smaller(fL,fR), fV=smaller(fT,fB);
+  let bH=smaller(bL,bR), bV=smaller(bT,bB);
+
+  if(fH>=45 && fV>=45 && bH>=25 && bV>=25) return "PSA 10";
+  if(fH>=40 && fV>=40 && bH>=10 && bV>=10) return "PSA 9";
+  return "Fail";
+}
+
+function bgsGrade(fL,fR,fT,fB,bL,bR,bT,bB){
+  let fH=smaller(fL,fR), fV=smaller(fT,fB);
+  let bH=smaller(bL,bR), bV=smaller(bT,bB);
+
+  let front10 = Math.abs(fH-50)<0.01 && Math.abs(fV-50)<0.01;
+  let front95 = (Math.abs(fH-50)<0.01 && fV>=45) || (Math.abs(fV-50)<0.01 && fH>=45);
+  let backPass = bH>=40 && bV>=40;
+
+  if(front10 && backPass) return "BGS 10 / Black Label Eligible";
+  if(front95 && backPass) return "BGS 9.5";
+  return "Fail";
+}
+
+function tagGrade(fL,fR,fT,fB,bL,bR,bT,bB,type){
+  let frontMin=Math.min(smaller(fL,fR),smaller(fT,fB));
+  let backMin=Math.min(smaller(bL,bR),smaller(bT,bB));
+
+  if(type==='tcg'){
+    if(frontMin>=49 && backMin>=48) return "TAG 10 Pristine";
+    if(frontMin>=45 && backMin>=35) return "TAG 10 Gem Mint";
+    if(frontMin>=40 && backMin>=25) return "TAG 9 Mint";
+    return "Fail";
+  }
+
+  if(type==='sports'){
+    if(frontMin>=49 && backMin>=45.5) return "TAG 10 Pristine";
+    if(frontMin>=45 && backMin>=30) return "TAG 10 Gem Mint";
+    if(frontMin>=40 && backMin>=10) return "TAG 9 Mint";
+    return "Fail";
+  }
+}
+
+function calculate(){
+  let ids=["fL","fR","fT","fB","bL","bR","bT","bB"];
+  let v=ids.map(id=>parseFloat(document.getElementById(id).value));
+  if(v.some(isNaN)){ document.getElementById('out').innerHTML='⚠️ Enter all measurements'; return; }
+
+  let [fL,fR,fT,fB,bL,bR,bT,bB]=v;
+
+  let fLR=percent(fL,fR).toFixed(1);
+  let fTB=percent(fT,fB).toFixed(1);
+  let bLR=percent(bL,bR).toFixed(1);
+  let bTB=percent(bT,bB).toFixed(1);
+
+  let worst=Math.min(smaller(fL,fR),smaller(fT,fB),smaller(bL,bR),smaller(bT,bB)).toFixed(1);
+
+  let psa=psaGrade(fL,fR,fT,fB,bL,bR,bT,bB);
+  let bgs=bgsGrade(fL,fR,fT,fB,bL,bR,bT,bB);
+  let tag=tagGrade(fL,fR,fT,fB,bL,bR,bT,bB,document.getElementById('tagType').value);
+
+  document.getElementById('out').innerHTML=`
+
+  <div class='result-section'><strong>Front</strong><br>
+  L ${fLR}% • R ${(100-fLR).toFixed(1)}%<br>
+  T ${fTB}% • B ${(100-fTB).toFixed(1)}%</div>
+
+  <div class='result-section'><strong>Back</strong><br>
+  L ${bLR}% • R ${(100-bLR).toFixed(1)}%<br>
+  T ${bTB}% • B ${(100-bTB).toFixed(1)}%</div>
+
+  <div class='result-section'>Worst Side → <span class='worst'>${worst}%</span></div>
+
+  <div class='result-section'>PSA → <span class='badge ${psa==='Fail'?'fail':'pass'}'>${psa}</span></div>
+  <div class='result-section'>BGS → <span class='badge ${bgs==='Fail'?'fail':'pass'}'>${bgs}</span></div>
+  <div class='result-section'>TAG → <span class='badge ${tag==='Fail'?'fail':'pass'}'>${tag}</span></div>
+
+  `;
+}
+</script>
+
+</body>
+</html>
